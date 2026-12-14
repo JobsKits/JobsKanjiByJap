@@ -22,26 +22,28 @@ if "%JOBS_TERMINAL_STYLE_WINDOWS_OWNER%"=="PLAIN" (
 setlocal %JOBS_TERMINAL_STYLE_BODY_DELAYED%
 rem END JOBS_TERMINAL_STYLE_V1
 chcp 65001 >nul
-setlocal
+setlocal DisableDelayedExpansion
 rem JobsKanjiByJap Windows build: isolated venv, bundled runtime, timestamped output.
 echo JobsKanjiByJap Windows 打包：生成自带 Python 和离线词库的 EXE 文件夹及 ZIP。
 echo 影响范围：当前工程 .venv、work 和 dist。缺少依赖时直接回车联网安装，输入任意字符取消。
-echo 日志：系统临时目录 JobsKanjiByJap-build.log。按任意键继续，Ctrl+C 取消。
+echo 日志：系统临时目录 JobsKanjiByJap-build.log。
 echo Output: dist\YYYY.MM.DD HH-mm-ss\ using local build time, shared by all artifacts.
 echo Build clears old dist. On success, reveal output and launch the packaged app.
-pause >nul
-where py >nul 2>nul
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "if ([Console]::IsInputRedirected) { exit 1 }; $prompt = 'Press Enter to continue, or Ctrl+C to cancel. '; if ($env:JOBS_TERMINAL_STYLE_WINDOWS_OWNER -and -not ([Console]::IsOutputRedirected) -and -not (Test-Path Env:NO_COLOR) -and $env:PLAIN_OUTPUT -ne '1') { $esc = [char]27; [Console]::Write([string]$esc + '[1;31m' + $prompt + [string]$esc + '[0m') } else { [Console]::Write($prompt) }; $answer = [Console]::ReadLine(); if ($null -eq $answer -or $answer.Length -ne 0) { exit 1 }; exit 0"
+if errorlevel 1 goto cancelled
+py -3 -c "import sys, venv; assert sys.version_info.major == 3 and 11 <= sys.version_info.minor < 15" >nul 2>nul
 if errorlevel 1 goto use_python
 py -3 "%~dp0JobsKanjiByJap\scripts\bootstrap.py" build
 goto finished
 :use_python
-where python >nul 2>nul
+python -c "import sys, venv; assert sys.version_info.major == 3 and 11 <= sys.version_info.minor < 15" >nul 2>nul
 if errorlevel 1 goto no_python
 python "%~dp0JobsKanjiByJap\scripts\bootstrap.py" build
 goto finished
 :no_python
 echo 请安装 Python 3.11-3.14 并启用 PATH，然后重新运行。
 pause
+:cancelled
 call :__JobsTerminalStyleStop & exit /b 1
 :finished
 set "JOBS_RESULT=%ERRORLEVEL%"

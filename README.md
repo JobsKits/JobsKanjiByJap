@@ -102,7 +102,7 @@ Windows 对应使用 `py -3 JobsKanjiByJap/scripts/bootstrap.py run`。入口先
 | 入口 | 运行平台 | 输出 | 环境检查 |
 | --- | --- | --- | --- |
 | `./【MacOS】📦生成dmg.command` | macOS 14 或更高 | APP + 当前架构 DMG | zsh、Python、隔离环境、依赖、hdiutil |
-| `./【Windows】📦生成exe.bat` | Windows 10 / 11 | EXE 文件夹 + ZIP | Python Launcher 或 python、隔离环境、依赖 |
+| `./【Windows】📦生成exe.bat` | Windows 10 / 11 | EXE 文件夹 + ZIP | 空行回车确认；复检 Python 3.11–3.14 与 venv，优先 py -3，健康失败时尝试 python |
 
 [**PyInstaller**](https://pyinstaller.org/en/stable/operating-mode.html) 必须在目标系统打包：macOS 不能直接生成可验证的 Windows EXE。Apple Silicon 与 Intel 请分别在相应架构环境构建；当前 macOS 产物为 arm64。Windows 分发必须保留整个 `JobsKanjiByJap` 文件夹，不能只复制 EXE。
 
