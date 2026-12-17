@@ -1,5 +1,7 @@
 # JobsKanjiByJap · 日语汉字点读
 
+![Language Python](https://img.shields.io/badge/language-Python-0f766e) ![Subject Japanese](https://img.shields.io/badge/subject-Japanese-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
