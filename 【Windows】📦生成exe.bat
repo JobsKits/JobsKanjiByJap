@@ -24,12 +24,7 @@ rem END JOBS_TERMINAL_STYLE_V1
 chcp 65001 >nul
 setlocal DisableDelayedExpansion
 rem JobsKanjiByJap Windows build: isolated venv, bundled runtime, timestamped output.
-echo JobsKanjiByJap Windows 打包：生成自带 Python 和离线词库的 EXE 文件夹及 ZIP。
-echo 影响范围：当前工程 .venv、work 和 dist。缺少依赖时直接回车联网安装，输入任意字符取消。
-echo 日志：系统临时目录 JobsKanjiByJap-build.log。
-echo Output: dist\YYYY.MM.DD HH-mm-ss\ using local build time, shared by all artifacts.
-echo Build clears old dist. On success, reveal output and launch the packaged app.
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "if ([Console]::IsInputRedirected) { exit 1 }; $prompt = 'Press Enter to continue, or Ctrl+C to cancel. '; if ($env:JOBS_TERMINAL_STYLE_WINDOWS_OWNER -and -not ([Console]::IsOutputRedirected) -and -not (Test-Path Env:NO_COLOR) -and $env:PLAIN_OUTPUT -ne '1') { $esc = [char]27; [Console]::Write([string]$esc + '[1;31m' + $prompt + [string]$esc + '[0m') } else { [Console]::Write($prompt) }; $answer = [Console]::ReadLine(); if ($null -eq $answer -or $answer.Length -ne 0) { exit 1 }; exit 0"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "$s=@{}; if (-not [Console]::IsOutputRedirected -and -not (Test-Path Env:NO_COLOR) -and $env:TERM -ne 'dumb' -and $env:PLAIN_OUTPUT -ne '1') { $s.ForegroundColor='Green' }; Write-Host @s 'JobsKanjiByJap · Windows 打包。仅在项目内准备 Python 依赖。打包会清理旧 dist，完成后打开产物目录并启动应用。日志在 系统临时目录 JobsKanjiByJap-build.log。'; if ([Console]::IsInputRedirected) { exit 1 }; do { [Console]::Write('按回车继续，Ctrl+C 取消。'); $answer=[Console]::ReadLine(); if ($null -eq $answer) { exit 1 } } until ($answer.Length -eq 0); exit 0"
 if errorlevel 1 goto cancelled
 py -3 -c "import sys, venv; assert sys.version_info.major == 3 and 11 <= sys.version_info.minor < 15" >nul 2>nul
 if errorlevel 1 goto use_python
